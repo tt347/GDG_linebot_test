@@ -16,8 +16,10 @@ import logging
 
 # 加載 .env 文件中的變數
 load_dotenv()
-genai.configure(api_key=os.getenv("GEMINI_API_KEY"))mo
-del = genai.GenerativeModel("gemini-3.1-flash-lite")
+
+genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
+model = genai.GenerativeModel("gemini-3.1-flash-lite")
+
 # 從環境變數中讀取 LINE 的 Channel Access Token 和 Channel Secret
 line_token = os.getenv('LINE_TOKEN')
 line_secret = os.getenv('LINE_SECRET')
